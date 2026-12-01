@@ -1,4 +1,8 @@
-package com.app.ecom;
+package com.app.ecom.controller;
+import com.app.ecom.dto.UserRequest;
+import com.app.ecom.dto.UserResponse;
+import com.app.ecom.model.User;
+import com.app.ecom.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,17 +14,15 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping("/api/users")
 public class UserController {
-    private long nextId=1L;
-
     private final UserService userService;
     @GetMapping
-    public ResponseEntity<List<User>> getAllUsers(){
+    public ResponseEntity<List<UserResponse>> getAllUsers(){
         return ResponseEntity.status(HttpStatus.OK).body(userService.fetchAllUsers());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable Long id){
-        User user=userService.fetchUser(id);
+    public ResponseEntity<UserResponse> getUserById(@PathVariable Long id){
+        UserResponse user=userService.fetchUser(id);
         if(user!=null) {
             return ResponseEntity.status(HttpStatus.OK).body(userService.fetchUser(id));
         }
@@ -28,14 +30,13 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<String> crateuser(@RequestBody User user){
-        user.setId(nextId++);
-        userService.addUser(user);
+    public ResponseEntity<String> crateuser(@RequestBody UserRequest userRequest){
+        userService.addUser(userRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body("User added successfully!");
     }
     @PutMapping("/{id}")
-     public ResponseEntity<String>updateUser(@RequestBody User updatedUser,@PathVariable Long id){
-        boolean updated= userService.updateUser(updatedUser,id);
+     public ResponseEntity<String>updateUser(@RequestBody UserRequest updatedUserRequest,@PathVariable Long id){
+        boolean updated= userService.updateUser(updatedUserRequest,id);
         if(updated){
             return ResponseEntity.status(HttpStatus.OK).body("user updated successfully!");
         }
