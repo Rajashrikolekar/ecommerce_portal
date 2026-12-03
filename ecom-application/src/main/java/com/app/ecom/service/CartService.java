@@ -67,9 +67,13 @@ public class CartService {
         return false;
     }
 
-    public List<CartItem> fetchAllProducts(String userId) {
+    public List<CartItem> getCart(String userId) {
         Optional<User>userOptional=userRepository.findById(Long.valueOf(userId));
         List<CartItem>cartList=cartItemRepository.findByUser(userOptional.get());
         return cartList;
+    }
+
+    public void clearCart(String userId) {
+        userRepository.findById(Long.valueOf(userId)).ifPresent(cartItemRepository::deleteByUser);
     }
 }

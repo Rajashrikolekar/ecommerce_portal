@@ -34,13 +34,11 @@ public class CartController {
     }
 
     @GetMapping
-    public ResponseEntity<List<CartItem>> getProducts(@RequestHeader("X-User-ID")String userId){
-        List<CartItem>cartItemList=cartService.fetchAllProducts(userId);
+    public ResponseEntity<List<CartItem>> getCarts(@RequestHeader("X-User-ID")String userId){
+        List<CartItem>cartItemList=cartService.getCart(userId);
         if(cartItemList.isEmpty()||cartItemList==null){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
         return ResponseEntity.status(HttpStatus.OK).body(cartItemList);
-    }
-
-
+    }  
 }
